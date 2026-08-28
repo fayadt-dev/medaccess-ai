@@ -1,4 +1,3 @@
-````markdown
 # MedAccess AI
 
 > An LLM-assisted pre-consultation system exploring how adaptive questioning can improve medical information collection in areas with limited healthcare access.
@@ -14,13 +13,13 @@ In areas with limited access to healthcare professionals, medical time is a scar
 
 Part of a consultation is spent collecting and structuring information such as:
 
-- symptoms;
-- duration and evolution;
-- associated symptoms;
-- medications;
-- allergies;
-- medical history;
-- relevant missing information.
+- symptoms
+- duration and evolution
+- associated symptoms
+- medications
+- allergies
+- medical history
+- relevant missing information
 
 MedAccess AI explores whether part of this information-gathering process can be performed **before the consultation** using an adaptive LLM-based interview.
 
@@ -36,23 +35,13 @@ A second research question focuses on reliability:
 
 > **Can the system preserve uncertainty instead of inventing or assuming information that the patient never provided?**
 
-The project therefore studies the trade-off between:
-
-**Information completeness**
-
-and
-
-**Interaction cost**
-
-while minimizing unsupported or incorrectly inferred information.
+The project therefore studies the trade-off between **information completeness** and **interaction cost**, while minimizing unsupported or incorrectly inferred information.
 
 ---
 
 ## Core Idea
 
-The patient starts by describing their situation in natural language.
-
-Example:
+The patient starts by describing their situation in natural language:
 
 > "I've had stomach pain since yesterday. It's mostly on the lower right side and I vomited twice."
 
@@ -71,9 +60,9 @@ The system extracts this information into a structured patient state:
     "status": "UNKNOWN"
   }
 }
-````
+```
 
-The system then identifies missing relevant information and selects appropriate follow-up questions.
+The system can then identify missing relevant information and decide which follow-up question should be asked next.
 
 Instead of asking every patient the same predefined set of questions, the interview dynamically adapts to the information already collected.
 
