@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medaccess-ai.local/schemas/patient_case.schema.json",
+
+  "title": "MedAccess AI Synthetic Patient Case",
+  "description": "Schema describing a synthetic patient case used for development and evaluation.",
+
+  "type": "object",
+
+  "required": [
+    "case_id",
+    "category",
+    "initial_statement",
+    "ground_truth"
+  ],
+
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "Unique identifier of the synthetic case.",
+      "examples": [
+        "ABD_001",
+        "CHEST_004"
+      ]
+    },
+
+    "category": {
+      "type": "string",
+      "description": "Main consultation category associated with the case.",
+      "examples": [
+        "abdominal_pain",
+        "chest_pain",
+        "fever",
+        "headache",
+        "respiratory"
+      ]
+    },
+
+    "initial_statement": {
+      "type": "string",
+      "description": "Natural-language complaint initially provided by the synthetic patient."
+    },
+
+    "ground_truth": {
+      "type": "object",
+
+      "description": "Structured reference information known for the synthetic patient case.",
+
+      "additionalProperties": {
+        "$ref": "#/$defs/clinical_fact"
+      }
+    },
+
+    "critical_facts": {
+      "type": "array",
+      "description": "Names of ground-truth facts considered especially important for this case.",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+
+    "possible_answers": {
+      "type": "object",
+      "description": "Optional predefined answers that can be used by a synthetic patient simulator.",
+
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+
+    "metadata": {
+      "type": "object",
+
+      "description": "Non-clinical metadata about the case.",
+
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "How the case was created or derived."
+        },
+
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "UNREVIEWED",
+            "REVIEWED",
+            "VALIDATED"
+          ]
+        },
+
+        "notes": {
+          "type": "string"
+        }
+      },
+
+      "additionalProperties": false
+    }
+  },
+
+  "$defs": {
+    "clinical_fact": {
+      "type": "object",
+
+      "required": [
+        "status"
+      ],
+
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "KNOWN",
+            "NEGATIVE",
+            "UNKNOWN",
+            "UNCERTAIN"
+          ]
+        },
+
+        "value": {
+          "description": "Value associated with the clinical fact when applicable."
+        },
+
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Unit associated with the value when applicable."
+        },
+
+        "critical": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether this fact is considered critical for evaluation."
+        },
+
+        "notes": {
+          "type": "string",
+          "description": "Optional annotation or clarification."
+        }
+      },
+
+      "additionalProperties": false
+    }
+  },
+
+  "additionalProperties": false
+}

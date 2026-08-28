@@ -1,0 +1,8 @@
+{
+  "_documentation": {
+    "purpose": "Future deterministic medical rule definitions.",
+    "status": "PRELIMINARY_PLACEHOLDER",
+    "warning": "No medical rule should be considered valid until linked to an appropriate medical source and reviewed."
+  },
+  "rules": []
+}
