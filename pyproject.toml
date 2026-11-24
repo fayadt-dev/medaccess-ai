@@ -1,0 +1,17 @@
+[project]
+name = "medaccess-ai"
+version = "0.1.0"
+description = "LLM-assisted pre-consultation research prototype."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# The backend lives under backend/src and the evaluation code at the repo
+# root; both are put on the import path so tests import them directly.
+pythonpath = ["backend/src", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "postgres: needs a running PostgreSQL (DATABASE_URL); skipped otherwise",
+]
