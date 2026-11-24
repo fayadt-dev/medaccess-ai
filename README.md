@@ -195,16 +195,26 @@ Example:
 ```json
 {
   "case_id": "ABD_001",
-  "ground_truth": {
-    "abdominal_pain": true,
-    "pain_location": "right_lower_quadrant",
-    "duration_hours": 18,
-    "temperature": 38.5,
-    "vomiting": true,
-    "allergy_penicillin": true
-  }
+  "category": "abdominal_pain",
+  "terminology": { "system": "http://snomed.info/sct", "version": "2026-05-01" },
+  "ground_truth": [
+    { "code": "21522001", "display": "Abdominal pain", "polarity": "PRESENT",
+      "qualifiers": { "site": "right_lower_quadrant" },
+      "onset_hours_ago": { "min": 12, "max": 24 }, "critical": true },
+    { "code": "422400008", "display": "Vomiting", "polarity": "PRESENT",
+      "attributes": { "count": { "value": 2, "unit": null } } },
+    { "code": "386661006", "display": "Fever", "polarity": "PRESENT",
+      "attributes": { "temperature": { "value": 38.5, "unit": "Cel" } } },
+    { "code": "62315008", "display": "Diarrhea", "polarity": "ABSENT" },
+    { "code": "91936005", "display": "Allergy to penicillin",
+      "temporal_context": "past_history", "polarity": "PRESENT", "critical": true }
+  ]
 }
 ```
+
+Facts use the same model as the patient state, so the state produced by an
+interview can be compared with the ground truth fact by fact. The full format
+is defined in `data/schemas/patient_case.schema.json`.
 
 A natural-language representation of the same case could be:
 
