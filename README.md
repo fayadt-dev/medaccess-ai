@@ -361,6 +361,25 @@ medaccess-ai/
 
 ---
 
+## Development
+
+Requires Python 3.11 or later.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+```
+
+Tests marked `postgres` need a database and are skipped unless `DATABASE_URL`
+is set. The CI runs the full suite, PostgreSQL included, on every pull request.
+
+Workflow: one branch and one pull request per module, merged into `main` with
+a squash merge once the tests pass.
+
+---
+
 ## Roadmap
 
 * [ ] Define patient-state schema
