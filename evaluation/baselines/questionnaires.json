@@ -1,0 +1,268 @@
+{
+  "_documentation": {
+    "purpose": "Fixed questionnaires for the baseline in fixed_questionnaire.py: same questions, same order, for every patient of a category.",
+    "status": "DRAFT_FOR_REVIEW",
+    "content": "Each list covers the concepts the rules in backend/src/rules/rulesets/rules.json need for that category, plus fever. It is not medically validated and should be reviewed together with the rules, so both systems are compared on the same information.",
+    "codes": "SNOMED CT concept ids, same release as rules.json."
+  },
+  "questionnaires": {
+    "abdominal_pain": [
+      {
+        "code": "21522001",
+        "display": "Abdominal pain",
+        "wording": {
+          "fr": "Avez-vous mal au ventre ?",
+          "en": "Do you have stomach pain?"
+        }
+      },
+      {
+        "code": "422400008",
+        "display": "Vomiting",
+        "wording": {
+          "fr": "Avez-vous vomi ?",
+          "en": "Have you been sick (vomited)?"
+        }
+      },
+      {
+        "code": "8765009",
+        "display": "Hematemesis",
+        "wording": {
+          "fr": "Avez-vous vomi du sang ?",
+          "en": "Have you vomited blood?"
+        }
+      },
+      {
+        "code": "2901004",
+        "display": "Melena",
+        "wording": {
+          "fr": "Vos selles sont-elles noires ?",
+          "en": "Are your stools black?"
+        }
+      },
+      {
+        "code": "62315008",
+        "display": "Diarrhea",
+        "wording": {
+          "fr": "Avez-vous la diarrhée ?",
+          "en": "Do you have diarrhoea?"
+        }
+      },
+      {
+        "code": "422587007",
+        "display": "Nausea",
+        "wording": {
+          "fr": "Avez-vous la nausée ?",
+          "en": "Do you feel sick (nauseous)?"
+        }
+      },
+      {
+        "code": "386661006",
+        "display": "Fever",
+        "wording": {
+          "fr": "Avez-vous de la fièvre ?",
+          "en": "Do you have a fever?"
+        }
+      },
+      {
+        "code": "286933003",
+        "display": "Confusional state",
+        "wording": {
+          "fr": "Vous sentez-vous confus(e) ou désorienté(e) ?",
+          "en": "Do you feel confused or disoriented?"
+        }
+      }
+    ],
+    "chest_pain": [
+      {
+        "code": "29857009",
+        "display": "Chest pain",
+        "wording": {
+          "fr": "Avez-vous mal à la poitrine ?",
+          "en": "Do you have chest pain?"
+        }
+      },
+      {
+        "code": "267036007",
+        "display": "Dyspnea",
+        "wording": {
+          "fr": "Êtes-vous essoufflé(e) ?",
+          "en": "Are you short of breath?"
+        }
+      },
+      {
+        "code": "422587007",
+        "display": "Nausea",
+        "wording": {
+          "fr": "Avez-vous la nausée ?",
+          "en": "Do you feel sick (nauseous)?"
+        }
+      },
+      {
+        "code": "422400008",
+        "display": "Vomiting",
+        "wording": {
+          "fr": "Avez-vous vomi ?",
+          "en": "Have you been sick (vomited)?"
+        }
+      },
+      {
+        "code": "415690000",
+        "display": "Sweating",
+        "wording": {
+          "fr": "Transpirez-vous beaucoup ?",
+          "en": "Are you sweating a lot?"
+        }
+      },
+      {
+        "code": "386661006",
+        "display": "Fever",
+        "wording": {
+          "fr": "Avez-vous de la fièvre ?",
+          "en": "Do you have a fever?"
+        }
+      },
+      {
+        "code": "286933003",
+        "display": "Confusional state",
+        "wording": {
+          "fr": "Vous sentez-vous confus(e) ou désorienté(e) ?",
+          "en": "Do you feel confused or disoriented?"
+        }
+      }
+    ],
+    "respiratory": [
+      {
+        "code": "267036007",
+        "display": "Dyspnea",
+        "wording": {
+          "fr": "Êtes-vous essoufflé(e) ?",
+          "en": "Are you short of breath?"
+        }
+      },
+      {
+        "code": "66857006",
+        "display": "Hemoptysis",
+        "wording": {
+          "fr": "Crachez-vous du sang ?",
+          "en": "Are you coughing up blood?"
+        }
+      },
+      {
+        "code": "3415004",
+        "display": "Cyanosis",
+        "wording": {
+          "fr": "Vos lèvres ou votre peau sont-elles bleues ou grises ?",
+          "en": "Are your lips or skin blue or grey?"
+        }
+      },
+      {
+        "code": "286933003",
+        "display": "Confusional state",
+        "wording": {
+          "fr": "Vous sentez-vous confus(e) ou désorienté(e) ?",
+          "en": "Do you feel confused or disoriented?"
+        }
+      },
+      {
+        "code": "29857009",
+        "display": "Chest pain",
+        "wording": {
+          "fr": "Avez-vous mal à la poitrine ?",
+          "en": "Do you have chest pain?"
+        }
+      },
+      {
+        "code": "386661006",
+        "display": "Fever",
+        "wording": {
+          "fr": "Avez-vous de la fièvre ?",
+          "en": "Do you have a fever?"
+        }
+      }
+    ],
+    "headache": [
+      {
+        "code": "25064002",
+        "display": "Headache",
+        "wording": {
+          "fr": "Avez-vous mal à la tête ?",
+          "en": "Do you have a headache?"
+        }
+      },
+      {
+        "code": "386661006",
+        "display": "Fever",
+        "wording": {
+          "fr": "Avez-vous de la fièvre ?",
+          "en": "Do you have a fever?"
+        }
+      },
+      {
+        "code": "286933003",
+        "display": "Confusional state",
+        "wording": {
+          "fr": "Vous sentez-vous confus(e) ou désorienté(e) ?",
+          "en": "Do you feel confused or disoriented?"
+        }
+      },
+      {
+        "code": "419045004",
+        "display": "Loss of consciousness",
+        "wording": {
+          "fr": "Avez-vous perdu connaissance ?",
+          "en": "Have you passed out?"
+        }
+      },
+      {
+        "code": "422400008",
+        "display": "Vomiting",
+        "wording": {
+          "fr": "Avez-vous vomi ?",
+          "en": "Have you been sick (vomited)?"
+        }
+      }
+    ],
+    "fever": [
+      {
+        "code": "386661006",
+        "display": "Fever",
+        "wording": {
+          "fr": "Avez-vous de la fièvre ?",
+          "en": "Do you have a fever?"
+        }
+      },
+      {
+        "code": "286933003",
+        "display": "Confusional state",
+        "wording": {
+          "fr": "Vous sentez-vous confus(e) ou désorienté(e) ?",
+          "en": "Do you feel confused or disoriented?"
+        }
+      },
+      {
+        "code": "25064002",
+        "display": "Headache",
+        "wording": {
+          "fr": "Avez-vous mal à la tête ?",
+          "en": "Do you have a headache?"
+        }
+      },
+      {
+        "code": "267036007",
+        "display": "Dyspnea",
+        "wording": {
+          "fr": "Êtes-vous essoufflé(e) ?",
+          "en": "Are you short of breath?"
+        }
+      },
+      {
+        "code": "422400008",
+        "display": "Vomiting",
+        "wording": {
+          "fr": "Avez-vous vomi ?",
+          "en": "Have you been sick (vomited)?"
+        }
+      }
+    ]
+  }
+}
