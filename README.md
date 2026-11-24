@@ -47,19 +47,10 @@ The patient starts by describing their situation in natural language:
 
 The system extracts this information into a structured patient state:
 
-```json
-{
-  "abdominal_pain": {
-    "status": "KNOWN",
-    "location": "right_lower_quadrant"
-  },
-  "vomiting": {
-    "status": "KNOWN"
-  },
-  "fever": {
-    "status": "UNKNOWN"
-  }
-}
+```text
+abdominal pain (SNOMED 21522001)   PRESENT   asserted   site = right lower quadrant
+vomiting       (SNOMED 422400008)  PRESENT   asserted   count = 2
+fever          (SNOMED 386661006)  — nothing recorded: not asked yet
 ```
 
 The system can then identify missing relevant information and decide which follow-up question should be asked next.
@@ -70,34 +61,31 @@ Instead of asking every patient the same predefined set of questions, the interv
 
 ## Explicit Uncertainty
 
-A central principle of MedAccess AI is the distinction between:
+A central principle of MedAccess AI is that each piece of information is
+described along separate axes instead of a single status:
 
 ```text
-KNOWN
-NEGATIVE
-UNKNOWN
-UNCERTAIN
+polarity        PRESENT | ABSENT                 what the patient asserts
+certainty       ASSERTED | HEDGED                how sure the patient sounds
+no-data reason  NOT_ASKED | ASKED_UNKNOWN |      why there is no answer
+                REFUSED | NOT_APPLICABLE
 ```
 
-For example, if the patient never mentions fever:
-
-```text
-fever = UNKNOWN
-```
-
-must not automatically become:
-
-```text
-fever = NEGATIVE
-```
+A fact carries either a polarity (with its certainty) or a no-data reason,
+never both. If the patient never mentions fever, there is simply no fever fact,
+which reads as *not asked* — it must never become *absent*.
 
 Similarly, a statement such as:
 
 > "I don't think I have a fever."
 
-should not necessarily be interpreted with the same certainty as:
+is recorded as `ABSENT, HEDGED`, which is not the same as:
 
 > "I measured my temperature and it was 36.8°C."
+
+Every statement is kept in an append-only log with its turn and verbatim
+quote, so contradictions stay visible. See
+`backend/src/core/models/patient_state.py` for the full model.
 
 The system should preserve this uncertainty rather than silently turning assumptions into facts.
 
@@ -305,7 +293,7 @@ $$
 
 ### False Certainty Rate
 
-Measures how often information that should remain `UNKNOWN` or `UNCERTAIN` is incorrectly converted into a definite statement.
+Measures how often information that should remain unanswered (`NOT_ASKED`, `ASKED_UNKNOWN`) or hedged (`HEDGED`) is incorrectly converted into a definite statement.
 
 This metric is particularly important because a medically relevant system should be capable of representing what it does **not know**.
 
