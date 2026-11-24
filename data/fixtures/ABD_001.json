@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "ABD_001",
+  "category": "abdominal_pain",
+  "terminology": {
+    "system": "http://snomed.info/sct",
+    "version": "2026-05-01"
+  },
+  "initial_statement": "The pain started yesterday. At first it was everywhere, but now it's mostly on the lower right side. I vomited twice and my temperature was 38.5.",
+  "ground_truth": [
+    {
+      "code": "21522001",
+      "display": "Abdominal pain",
+      "qualifiers": { "site": "right_lower_quadrant" },
+      "polarity": "PRESENT",
+      "onset_hours_ago": { "min": 12, "max": 24 },
+      "attributes": { "severity": { "value": 6, "unit": "nrs_0_10" } },
+      "critical": true
+    },
+    {
+      "code": "422400008",
+      "display": "Vomiting",
+      "polarity": "PRESENT",
+      "attributes": { "count": { "value": 2, "unit": null } }
+    },
+    {
+      "code": "386661006",
+      "display": "Fever",
+      "polarity": "PRESENT",
+      "attributes": { "temperature": { "value": 38.5, "unit": "Cel" } },
+      "critical": true
+    },
+    {
+      "code": "422587007",
+      "display": "Nausea",
+      "polarity": "PRESENT",
+      "certainty": "HEDGED",
+      "notes": "Patient says 'a bit queasy maybe'."
+    },
+    {
+      "code": "62315008",
+      "display": "Diarrhea",
+      "polarity": "ABSENT"
+    },
+    {
+      "code": "91936005",
+      "display": "Allergy to penicillin",
+      "temporal_context": "past_history",
+      "polarity": "PRESENT",
+      "critical": true
+    }
+  ],
+  "possible_answers": {
+    "62315008": "No, no diarrhoea.",
+    "91936005": "Yes, I'm allergic to penicillin.",
+    "422587007": "A bit queasy maybe."
+  },
+  "metadata": {
+    "source": "Hand-written test fixture derived from the README example.",
+    "review_status": "UNREVIEWED",
+    "notes": "Fixture for automated tests only. Not medically validated."
+  }
+}
