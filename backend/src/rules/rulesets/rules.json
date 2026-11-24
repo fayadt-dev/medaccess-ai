@@ -1,8 +1,283 @@
 {
   "_documentation": {
-    "purpose": "Future deterministic medical rule definitions.",
-    "status": "PRELIMINARY_PLACEHOLDER",
-    "warning": "No medical rule should be considered valid until linked to an appropriate medical source and reviewed."
+    "purpose": "Deterministic orientation rules evaluated by rules/engine/rule_engine.py.",
+    "status": "DRAFT_FOR_MEDICAL_REVIEW",
+    "warning": "No rule is medically validated. Every rule is UNREVIEWED: it was drafted from the cited public sources and must be checked by a clinician before any use. Thresholds marked as interpretations in a rationale are not taken from the source.",
+    "codes": "SNOMED CT concept ids. They must be checked against the terminology release below during review.",
+    "outcomes": "EMERGENCY_EVALUATION (priority 3) or RAPID_MEDICAL_ASSESSMENT (priority 2). Mapped to an orientation by orientation/orientation_service.py.",
+    "scope": "Adults. Age, pregnancy and examination findings are not represented yet, so rules depending on them are left out."
   },
-  "rules": []
+
+  "terminology_version": "2026-05-01",
+
+  "rules": [
+    {
+      "id": "ABD-001",
+      "title": "Abdominal pain with vomiting blood or black stools",
+      "category": "abdominal_pain",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "21522001", "is": "present" },
+          {
+            "any": [
+              { "fact": "8765009", "is": "present" },
+              { "fact": "2901004", "is": "present" }
+            ]
+          }
+        ]
+      },
+      "rationale": "NHS lists vomiting blood and black, sticky poo among the reasons to call 999 or go to A&E with a stomach ache.",
+      "sources": [
+        {
+          "title": "Stomach ache",
+          "publisher": "NHS (nhs.uk)",
+          "url": "https://www.nhs.uk/conditions/stomach-ache/",
+          "section": "Call 999 or go to A&E now if (page reviewed 20 October 2026)"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "ABD-002",
+      "title": "Sudden and severe abdominal pain",
+      "category": "abdominal_pain",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "21522001", "attribute": "onset_type", "op": "==", "value": "sudden" },
+          { "fact": "21522001", "attribute": "severity", "op": ">=", "value": 7 }
+        ]
+      },
+      "rationale": "NHS: call 999 if the stomach ache 'started suddenly and is severe'. INTERPRETATION: 'severe' is encoded as at least 7 on a 0-10 numeric rating scale; the source gives no number.",
+      "sources": [
+        {
+          "title": "Stomach ache",
+          "publisher": "NHS (nhs.uk)",
+          "url": "https://www.nhs.uk/conditions/stomach-ache/",
+          "section": "Call 999 or go to A&E now if (page reviewed 20 October 2026)"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "ABD-003",
+      "title": "Abdominal pain with vomiting lasting several days",
+      "category": "abdominal_pain",
+      "priority": 2,
+      "outcome": "RAPID_MEDICAL_ASSESSMENT",
+      "condition": {
+        "all": [
+          { "fact": "21522001", "is": "present" },
+          { "fact": "422400008", "duration_hours": { "op": ">=", "value": 72 } }
+        ]
+      },
+      "rationale": "NHS: urgent GP appointment or NHS 111 for diarrhoea or vomiting 'that has not gone away after a few days'. INTERPRETATION: 'a few days' is encoded as 72 hours.",
+      "sources": [
+        {
+          "title": "Stomach ache",
+          "publisher": "NHS (nhs.uk)",
+          "url": "https://www.nhs.uk/conditions/stomach-ache/",
+          "section": "Ask for an urgent GP appointment or get help from NHS 111 if (page reviewed 20 October 2026)"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "CHEST-001",
+      "title": "Current chest pain lasting more than 15 minutes",
+      "category": "chest_pain",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "fact": "29857009",
+        "duration_hours": { "op": ">=", "value": 0.25 }
+      },
+      "rationale": "NICE CG95 lists pain in the chest lasting longer than 15 minutes among symptoms that may indicate an acute coronary syndrome, and recommends emergency referral when ACS is suspected and the person currently has chest pain.",
+      "sources": [
+        {
+          "title": "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/cg95/chapter/1-Guidance",
+          "section": "Recommendation 1.2.1.3 and the emergency referral recommendation that follows it"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "CHEST-002",
+      "title": "Chest pain with nausea, vomiting, marked sweating or breathlessness",
+      "category": "chest_pain",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "29857009", "is": "present" },
+          {
+            "any": [
+              { "fact": "422587007", "is": "present" },
+              { "fact": "422400008", "is": "present" },
+              { "fact": "415690000", "is": "present" },
+              { "fact": "267036007", "is": "present" }
+            ]
+          }
+        ]
+      },
+      "rationale": "NICE CG95: 'chest pain associated with nausea and vomiting, marked sweating, breathlessness, or particularly a combination of these' may indicate an ACS. The source says 'marked' sweating; the patient state does not grade sweating yet.",
+      "sources": [
+        {
+          "title": "Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis (CG95)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/cg95/chapter/1-Guidance",
+          "section": "Recommendation 1.2.1.3"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "RESP-001",
+      "title": "Breathlessness with blue or grey lips or sudden confusion",
+      "category": "respiratory",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "267036007", "is": "present" },
+          {
+            "any": [
+              { "fact": "3415004", "is": "present" },
+              { "fact": "286933003", "is": "present" }
+            ]
+          }
+        ]
+      },
+      "rationale": "NHS: call 999 for shortness of breath if lips or skin are turning very pale, blue or grey, or if the person feels suddenly confused.",
+      "sources": [
+        {
+          "title": "Shortness of breath",
+          "publisher": "NHS (nhs.uk)",
+          "url": "https://www.nhs.uk/conditions/shortness-of-breath/",
+          "section": "Call 999 or go to A&E immediately if (page reviewed 30 January 2024)"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "RESP-002",
+      "title": "Coughing up blood",
+      "category": "respiratory",
+      "priority": 2,
+      "outcome": "RAPID_MEDICAL_ASSESSMENT",
+      "condition": { "fact": "66857006", "is": "present" },
+      "rationale": "NHS: contact NHS 111 when short of breath and coughing up blood.",
+      "sources": [
+        {
+          "title": "Shortness of breath",
+          "publisher": "NHS (nhs.uk)",
+          "url": "https://www.nhs.uk/conditions/shortness-of-breath/",
+          "section": "Contact NHS 111 if (page reviewed 30 January 2024)"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "HEAD-001",
+      "title": "Headache reaching maximum intensity within 5 minutes",
+      "category": "headache",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "fact": "25064002",
+        "attribute": "minutes_to_peak",
+        "op": "<=",
+        "value": 5
+      },
+      "rationale": "NICE CG150 lists 'sudden-onset headache reaching maximum intensity within 5 minutes' among features requiring evaluation and consideration of investigation or referral. INTERPRETATION: the source does not set the urgency; EMERGENCY_EVALUATION is a proposal for the reviewer.",
+      "sources": [
+        {
+          "title": "Headaches in over 12s: diagnosis and management (CG150)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+          "section": "Recommendation 1.1.1"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "HEAD-002",
+      "title": "Worsening headache with fever",
+      "category": "headache",
+      "priority": 2,
+      "outcome": "RAPID_MEDICAL_ASSESSMENT",
+      "condition": {
+        "all": [
+          { "fact": "25064002", "attribute": "trend", "op": "==", "value": "worsening" },
+          { "fact": "386661006", "is": "present" }
+        ]
+      },
+      "rationale": "NICE CG150 lists 'worsening headache with fever' among features requiring evaluation and consideration of investigation or referral. INTERPRETATION: urgency level proposed for the reviewer.",
+      "sources": [
+        {
+          "title": "Headaches in over 12s: diagnosis and management (CG150)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+          "section": "Recommendation 1.1.1"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "HEAD-003",
+      "title": "Headache with confusion or loss of consciousness",
+      "category": "headache",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "25064002", "is": "present" },
+          {
+            "any": [
+              { "fact": "286933003", "is": "present" },
+              { "fact": "419045004", "is": "present" }
+            ]
+          }
+        ]
+      },
+      "rationale": "NICE CG150 lists 'new-onset cognitive dysfunction' and 'impaired level of consciousness' among features requiring evaluation and consideration of investigation or referral. INTERPRETATION: urgency level proposed for the reviewer.",
+      "sources": [
+        {
+          "title": "Headaches in over 12s: diagnosis and management (CG150)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+          "section": "Recommendation 1.1.1"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "id": "FEVER-001",
+      "title": "Fever with new confusion",
+      "category": "any",
+      "priority": 3,
+      "outcome": "EMERGENCY_EVALUATION",
+      "condition": {
+        "all": [
+          { "fact": "386661006", "is": "present" },
+          { "fact": "286933003", "is": "present" }
+        ]
+      },
+      "rationale": "NICE NG253 table 1 classifies a 'history from patient, friend or relative of new onset of altered behaviour or mental state' as a high-risk criterion in people aged 16 or over with suspected sepsis. INTERPRETATION: fever is used as the trigger for suspecting sepsis, and the recommended action for high-risk people was not confirmed from the page; both need review.",
+      "sources": [
+        {
+          "title": "NICE guideline NG253 on suspected sepsis (exact title to confirm during review)",
+          "publisher": "NICE",
+          "url": "https://www.nice.org.uk/guidance/ng253/chapter/Evaluating-risk",
+          "section": "Recommendation 1.5.2 and table 1, History"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    }
+  ]
 }
