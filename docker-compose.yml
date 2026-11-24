@@ -1,0 +1,23 @@
+# Local development services.
+#   docker compose up -d db
+# then export DATABASE_URL from .env.example.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medaccess}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medaccess}
+      POSTGRES_DB: ${POSTGRES_DB:-medaccess}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medaccess}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:

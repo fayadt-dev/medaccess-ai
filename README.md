@@ -371,7 +371,16 @@ pytest
 ```
 
 Tests marked `postgres` need a database and are skipped unless `DATABASE_URL`
-is set. The CI runs the full suite, PostgreSQL included, on every pull request.
+is set. To run them locally:
+
+```bash
+cp .env.example .env
+docker compose up -d db
+export DATABASE_URL=postgresql://medaccess:medaccess@localhost:5432/medaccess
+pytest
+```
+
+The CI runs the full suite, PostgreSQL included, on every pull request.
 
 Workflow: one branch and one pull request per module, merged into `main` with
 a squash merge once the tests pass.
